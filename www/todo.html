@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyApKEqETWftHe_hp9XW0Xh3trE0C1pxnFE",
+            authDomain: "sampletraining-f56bb.firebaseapp.com",
+            projectId: "sampletraining-f56bb",
+            storageBucket: "sampletraining-f56bb.firebasestorage.app",
+            messagingSenderId: "186609867130",
+            appId: "1:186609867130:web:b4558f971a85f54e1a1ec3",
+            measurementId: "G-PZB38NHFNJ"
+        };
+
+        const db = getFirestore(initializeApp(firebaseConfig));
+
+        window.app = function () {
+            return {
+                tasks: [],
+
+                async init() {
+                    await this.getTasks();
+                },
+
+                async getTasks() {
+                    const snapshot = await getDocs(collection(db, "tasks"));
+                    this.tasks = snapshot.docs
+                        .map(doc => ({ id: doc.id, ...doc.data() }))
+                        .filter(task => task.text && task.student);
+                },
+
+                async addTask({ target: form }) {
+                    const text = form.task.value.trim();
+                    const student = form.student.value.trim();
+                    if (!text || !student) return;
+
+                    const { id } = await addDoc(collection(db, "tasks"), { text, student });
+                    this.tasks.push({ id, text, student });
+
+                    form.task.value = "";
+                    form.student.value = "";
+                },
+
+                async deleteTask(taskId) {
+                    await deleteDoc(doc(db, "tasks", taskId));
+                    this.tasks = this.tasks.filter(task => task.id !== taskId);
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/alpinejs" defer></script>
+</head>
+<body>
+    <div x-data="app()" x-init="init()">
+        <h1>Task Manager</h1>
+
+        <form @submit.prevent="addTask">
+            <input type="text" name="task" placeholder="Enter task" required>
+            <input type="text" name="student" placeholder="Enter student name" required>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <table border="1" cellpadding="5" cellspacing="0" style="margin-top:20px;">
+            <thead>
+                <tr>
+                    <th>Task</th>
+                    <th>Student Name</th>
+                    <th>Options</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template x-for="task in tasks" :key="task.id">
+                    <tr>
+                        <td x-text="task.text"></td>
+                        <td x-text="task.student"></td>
+                        <td>
+                            <button @click="deleteTask(task.id)">Delete</button>
+                        </td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Outline</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .module {
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 20px;
+        }
+
+        .module-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .topics {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0 0 0;
+        }
+
+        .topics li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .topics li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .duration {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Section 2: Course Outline</h2>
+
+    <div class="module">
+        <div class="module-title">Module 1: Introduction to the Core Concepts</div>
+        <span class="duration">Week 1 - 2</span>
+        <ul class="topics">
+            <li>Fundamental Principles and History</li>
+            <li>Key Definitions and Vocabulary</li>
+            <li>Setting Up Your Environment</li>
+        </ul>
+    </div>
+
+    <div class="module">
+        <div class="module-title">Module 2: Advanced Methodologies</div>
+        <span class="duration">Week 3 - 5</span>
+        <ul class="topics">
+            <li>Strategic Implementation</li>
+            <li>Case Studies and Real-World Applications</li>
+            <li>Data-Driven Decision Making</li>
+        </ul>
+    </div>
+
+    <div class="module">
+        <div class="module-title">Module 3: Final Assessment & Capstone</div>
+        <span class="duration">Week 6</span>
+        <ul class="topics">
+            <li>Project Overview and Requirements</li>
+            <li>Review Session</li>
+            <li>Final Submission and Peer Review</li>
+        </ul>
+    </div>
+</div>
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
+    <a href="index.html" class="nav-item active">
+        <span>🏠</span>
+        Home
+    </a>
+    <a href="lessons.html" class="nav-item">
+        <span>📚</span>
+        Course Outline
+    </a>
+    <a href="Snake.html" class="nav-item">
+        <span>🐍</span>
+        Snake Game
+    </a>
+    <a href="settings.html" class="nav-item">
+        <span>⚙️</span>
+        About Me
+
+</body>
+</html>
